@@ -38,7 +38,15 @@ Run from this folder:
 
 ## Screenshot evidence
 
-- `claude_plugin.png.png` — Claude connector details and connected tools.
-- `claude_chat.png.png` — Claude chat calls to `greet` and `get_time`.
-- `chatgpt_plugin.png.png` — ChatGPT plugin/app connection.
-- `chatgpt_chat.png.png` — ChatGPT chat calls to `greet` and `get_time`.
+- `claude-plugin.png` — Claude connector details and connected tools.
+- `claude.png` — Claude chat calls to `greet` and `get_time`.
+- `chatgpt-plugin.png` — ChatGPT plugin/app connection.
+- `chatgpt.png` — ChatGPT chat calls to `greet` and `get_time`.
+
+
+
+## Reflection
+
+- **What I learned:** I learned how a Cloudflare Worker can serve MCP tools over a public `/mcp` endpoint and how Claude and ChatGPT can call them.
+- **What was hard and how I got past it:** Cloudflare needed a `workers.dev` subdomain before deployment. I registered one in the dashboard, then deployed and checked the endpoint with MCP Inspector.
+- **What I will learn next on my own:** I will learn how to design clearer MCP tool inputs and outputs, and validate them well.
