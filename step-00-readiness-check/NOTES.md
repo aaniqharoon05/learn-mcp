@@ -12,7 +12,7 @@
 
 | Check | Passed? | What I read |
 | --- | --- | --- |
-| Git and GitHub | Partly — fork is cloned; `origin` is `aaniqharoon05/learn-mcp`, `upstream` is `panaversity/learn-mcp`, and `main` is clean. The NOTES commit, tag and push are still pending. | None |
+| Git and GitHub | Yes — fork is cloned; `origin` is `aaniqharoon05/learn-mcp`, `upstream` is `panaversity/learn-mcp`, and `main` is clean. `NOTES.md` is committed as `6cc81ec`, tagged `step-00-done`, and pushed to `origin/main`. | None |
 | The terminal | Yes — required tools are available and the environment-variable behavior was checked. | None |
 | Reading TypeScript | Yes — invalid fractional quantity fails validation; `await` waits for the fetch response; a 404 returns an error result. | None |
 | HTTP, JSON and APIs | Yes — GitHub API returned `200`; content type was JSON; default branch was `main`; a missing repo is expected to return `404`. | None |
