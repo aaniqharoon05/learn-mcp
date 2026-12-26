@@ -137,7 +137,18 @@ export function createAuth(bindings: AuthBindings, baseURL: string) {
     // Avoid the JWT plugin's generic /token route; MCP owns /oauth2/token.
     disabledPaths: ["/token"],
     // This step uses email/password for the hosted sign-in and consent pages.
-    emailAndPassword: { enabled: true },
+    // Email verification is required before accepting a company invitation.
+    emailAndPassword: {
+      enabled: true,
+      requireEmailVerification: true,
+      // Dev mode: print the verification link to the console so you can open it
+      // without configuring SMTP. In production, send this via Resend/SMTP/etc.
+      sendVerificationEmail: async ({ user, token, url }: { user: { email: string }; token: string; url: string }) => {
+        console.log(
+          `[Email Verification] ${user.email}\nVerify URL: ${url}\nToken: ${token}`
+        );
+      },
+    },
     databaseHooks: {
       user: {
         create: {

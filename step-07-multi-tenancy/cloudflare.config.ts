@@ -12,7 +12,7 @@ function localConnectionString(binding: "HYPERDRIVE_SHARED" | "HYPERDRIVE_ENTERP
 export default defineConfig({
   worker: {
     name: "learn-mcp-step-07",
-    compatibilityDate: "2026-12-24",
+    compatibilityDate: "2026-12-22",
     // Capture request status/path while redacting OAuth query parameters.
     observability: {
       enabled: true,

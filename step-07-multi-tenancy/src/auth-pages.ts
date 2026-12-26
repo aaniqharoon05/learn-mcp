@@ -84,6 +84,32 @@ export function acceptInvitationPage(): Response {
   );
 }
 
+export function verifyEmailPage(): Response {
+  return html(
+    "Verify your email",
+    `<h1>Verify your email</h1>
+    <p>Check your email inbox for the verification link.</p>
+    <p>In local development, the link is printed in the server console. Open it to verify your email.</p>
+    <p id="status" role="status"></p>`,
+    `${signedQueryScript}
+      const status=document.querySelector('#status');
+      const token=new URLSearchParams(location.search).get('token');
+      const userId=new URLSearchParams(location.search).get('userId');
+      if(token&&userId){
+        status.textContent='Verifying...';
+        fetch('/api/auth/verify-email',{
+          method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+          body:JSON.stringify({token,userId})
+        }).then(async r=>{
+          if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.message||'Verification failed.');}
+          status.textContent='Email verified. You can now accept your invitation.';
+        }).catch(err=>{status.textContent=err.message;});
+      }else{
+        status.textContent='No verification token found in the link.';
+      };`,
+  );
+}
+
 function escapeHtml(input: string): string {
   return input.replace(/[&<>"']/g, (character) => {
     const entities: Record<string, string> = {

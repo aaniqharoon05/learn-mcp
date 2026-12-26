@@ -6,7 +6,7 @@ import { z } from "zod";
 import { createAuth, getAuthAdapter, type AuthBindings } from "./auth.ts";
 import { adminDenial, resolveTenantContext, TenantAccessError, type TenantContext } from "./tenant.ts";
 import { registerBusinessTools } from "./business-tools.ts";
-import { acceptInvitationPage, consentPage, selectCompanyPage, signInPage } from "./auth-pages.ts";
+import { acceptInvitationPage, consentPage, selectCompanyPage, signInPage, verifyEmailPage } from "./auth-pages.ts";
 import { registerTenantTools } from "./tenant-tools.ts";
 
 const companyMembersOutputSchema = z.object({
@@ -72,6 +72,7 @@ export default {
     if (request.method === "GET" && pathname === "/consent") return consentPage(request.url);
     if (request.method === "GET" && pathname === "/select-company") return selectCompanyPage();
     if (request.method === "GET" && pathname === "/accept-invitation") return acceptInvitationPage();
+    if (request.method === "GET" && pathname === "/verify-email") return verifyEmailPage();
 
     if (pathname === "/mcp") {
       const auth = createAuth(workerEnv, origin);

@@ -28,7 +28,7 @@
     "@modelcontextprotocol/client": "2.4.0",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.23.1",
-    "cf": "1.0.0",
+    "cf": "1.4.0",
     "typescript": "7.0.2",
     "vite": "^8.0.0",
     "vitest": "5.0.5"
