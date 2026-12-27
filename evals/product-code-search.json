@@ -1,0 +1,5 @@
+{
+  "status": "not-applicable",
+  "reason": "Step 08 products have names, descriptions, and embeddings but no SKU or product-code column. Three product-code comparisons cannot measure whether word search improves retrieval until product codes are part of the product data.",
+  "questions": ["Find SKU-4471-B", "Which product is code SKU-8820-C?", "Search for SKU-1055-A"]
+}
