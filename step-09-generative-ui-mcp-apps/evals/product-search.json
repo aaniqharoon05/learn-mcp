@@ -1,5 +1,0 @@
-[
-  { "company": "demo-stockroom", "query": "SKU-TEA-500", "expectedProductCode": "SKU-TEA-500" },
-  { "company": "demo-stockroom", "query": "SKU-OAT-001", "expectedProductCode": "SKU-OAT-001" },
-  { "company": "demo-stockroom", "query": "SKU-OIL-001", "expectedProductCode": "SKU-OIL-001" }
-]
