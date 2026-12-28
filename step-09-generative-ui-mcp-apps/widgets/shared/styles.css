@@ -1,0 +1,211 @@
+/* Host style variables (from applyHostStyleVariables) with fallbacks for
+   hosts that supply only a theme or no variables at all. */
+:root {
+  --ink: var(--color-text-primary, #0f1111);
+  --sub: var(--color-text-secondary, #5a6270);
+  --line: var(--color-border-primary, #e3e6ea);
+  --surface: var(--color-background-secondary, #f7f8fa);
+  --font: var(--font-sans, system-ui, -apple-system, sans-serif);
+}
+
+:root[data-theme="dark"] {
+  --ink: var(--color-text-primary, #f2f3f5);
+  --sub: var(--color-text-secondary, #a8b0bd);
+  --line: var(--color-border-primary, #333842);
+  --surface: var(--color-background-secondary, #1e2128);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+#root {
+  padding: 4px;
+}
+
+.widget-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.widget-empty,
+.widget-error {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--sub);
+}
+
+.widget-error {
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-ring-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+.widget-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius-md, 8px);
+  background: var(--color-background-primary, transparent);
+}
+
+.orders {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-text-sm-size, 13px);
+}
+
+.orders th,
+.orders td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.orders thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.orders tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.orders .num {
+  text-align: right;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-note {
+  margin: 8px 0 0;
+  color: var(--sub);
+  font-size: var(--font-text-xs-size, 12px);
+}
+
+.chart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 180px) 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.chart-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart-track {
+  height: 10px;
+  border-radius: var(--border-radius-sm, 4px);
+  background: var(--color-background-tertiary, var(--surface));
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: var(--border-radius-sm, 4px);
+  background: var(--color-background-info, #2563eb);
+}
+
+.chart-value {
+  color: var(--sub);
+  font-size: var(--font-text-sm-size, 13px);
+}
+
+.chart-detail {
+  grid-column: 1 / -1;
+  color: var(--sub);
+  font-size: var(--font-text-xs-size, 12px);
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+}
+
+.form-field {
+  display: grid;
+  gap: 4px;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field select,
+.form-field input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--color-background-primary, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius-sm, 6px);
+  padding: 6px 8px;
+}
+
+.form-lines {
+  display: grid;
+  gap: 8px;
+}
+
+.form-line {
+  display: grid;
+  grid-template-columns: 1fr 90px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.form-success {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--border-radius-md, 8px);
+  background: var(--surface);
+}
