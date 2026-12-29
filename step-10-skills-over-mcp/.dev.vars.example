@@ -1,0 +1,6 @@
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+DATABASE_URL=postgresql://neondb_owner:replace-me@replace-with-step-10-shared-host/neondb?sslmode=require
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:replace-me@replace-with-step-10-company-b-host/neondb?sslmode=require
+RLS_TEST_DATABASE_URL=postgresql://stockroom_connector:replace-me@replace-with-step-10-shared-host/neondb?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_SHARED=postgresql://stockroom_connector:replace-me@replace-with-step-10-shared-host/neondb?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=postgresql://stockroom_connector:replace-me@replace-with-step-10-company-b-host/neondb?sslmode=require
