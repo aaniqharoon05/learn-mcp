@@ -17,6 +17,7 @@
     "db:migrate": "node scripts/migrate.mjs",
     "db:seed-company": "node scripts/seed-company.mjs",
     "db:seed-bulk": "node scripts/seed-bulk.mjs",
+    "db:backfill-products": "node scripts/backfill-products.mjs",
     "embed": "node scripts/embed.mjs",
     "eval:retrieval": "node scripts/eval-retrieval.mjs",
     "explain:retrieval": "node scripts/explain-retrieval.mjs",

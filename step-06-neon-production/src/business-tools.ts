@@ -3,6 +3,12 @@ import type { AuthInfo, McpServer } from "@modelcontextprotocol/server";
 import { forTenant, tenantQuery } from "./database.ts";
 import type { RequestActor } from "./tenant.ts";
 
+// Zod 4 collapses an anyOf of bare types into `type: ["string", "null"]`, which some MCP
+// clients reject when mapping tool schemas onto a single-`type` dialect. Describing the
+// null branch keeps separate anyOf branches with one `type` each, preserving the
+// null-vs-absent contract.
+const nullableString = z.union([z.string(), z.null().describe("No value")]);
+
 const businessQuestionSchema = z.enum([
   "monthly_revenue",
   "top_products",
@@ -56,7 +62,7 @@ const listOrdersInput = z.object({
   customerId: z.string().uuid().optional(), productId: z.string().uuid().optional(),
   limit: z.number().int().min(1).max(50).default(20), cursor: z.string().max(300).optional(),
 }).refine((value) => !value.from || !value.to || value.from <= value.to, { message: "from must be on or before to" });
-const listOrdersOutput = z.object({ orders: z.array(z.object({ orderId: z.string(), orderDate: z.string(), customer: z.string(), total: z.string() })), nextCursor: z.string().nullable() });
+const listOrdersOutput = z.object({ orders: z.array(z.object({ orderId: z.string(), orderDate: z.string(), customer: z.string(), total: z.string() })), nextCursor: nullableString });
 const createOrderInput = z.object({ customerId: z.string().uuid(), items: z.array(z.object({ productId: z.string().uuid(), quantity: z.number().int().min(1).max(10000) })).min(1).max(50) });
 const createOrderOutput = z.object({ orderId: z.string(), itemCount: z.number().int(), total: z.string() });
 

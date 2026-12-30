@@ -7,6 +7,12 @@ import { embed } from "./embeddings.ts";
 import { adminDenial, type RequestActor } from "./tenant.ts";
 import { ORDERS_TABLE_URI, ORDER_FORM_URI, SALES_CHART_URI } from "./widgets.ts";
 
+// Zod 4 collapses an anyOf of bare types into `type: ["string", "null"]`, which some MCP
+// clients reject when mapping tool schemas onto a single-`type` dialect. Describing the
+// null branch keeps separate anyOf branches with one `type` each, preserving the
+// null-vs-absent contract.
+const nullableString = z.union([z.string(), z.null().describe("No value")]);
+
 export const POLICY_SIMILARITY_THRESHOLD = 0.5;
 export const policySearchSql = `SELECT d.title AS document, p.line, p.content,
       1 - (p.embedding <=> $2::vector) AS similarity
@@ -38,7 +44,7 @@ const policySearchOutput = z.object({
   message: z.string().optional(),
 });
 const productSearchOutput = z.object({
-  products: z.array(z.object({ productId: z.string(), productCode: z.string().nullable(), name: z.string(), description: z.string(), similarity: z.number() })),
+  products: z.array(z.object({ productId: z.string(), productCode: nullableString, name: z.string(), description: z.string(), similarity: z.number() })),
 });
 const policyDocumentInput = z.object({
   documentId: z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9._/-]+$/, "documentId may contain only letters, numbers, dots, underscores, slashes and hyphens."),
@@ -120,7 +126,7 @@ export const listOrdersInput = z.object({
 }).strict().refine((value) => !value.from || !value.to || value.from <= value.to, { message: "from must be on or before to" });
 const listOrdersOutput = z.object({
   orders: z.array(z.object({ orderId: z.string(), orderDate: z.string(), customer: z.string(), total: z.string() })),
-  nextCursor: z.string().nullable(),
+  nextCursor: nullableString,
   truncated: z.number().int().optional(),
 });
 

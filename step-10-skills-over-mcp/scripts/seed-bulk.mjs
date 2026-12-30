@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { Client } from "pg";
+import { productCode, productDescription } from "./product-catalog.mjs";
 
 /**
  * Idempotent bulk sales generator for one verified company (org_id).
@@ -61,6 +62,11 @@ const products = Array.from({ length: PRODUCT_COUNT }, (_, i) => ({
   categoryId: categories[i % CATEGORY_COUNT].id,
   categoryName: categories[i % CATEGORY_COUNT].name,
   name: `${productNouns[i % productNouns.length]} ${packSizes[Math.floor(i / productNouns.length) % packSizes.length]} ${i + 1}`,
+  description: productDescription(
+    `${productNouns[i % productNouns.length]} ${packSizes[Math.floor(i / productNouns.length) % packSizes.length]} ${i + 1}`,
+    categoryNames[i % CATEGORY_COUNT],
+  ),
+  code: productCode(i, categoryNames[i % CATEGORY_COUNT]),
   listPrice: Number((3 + (i % 29) * 1.45).toFixed(2)),
 }));
 const customers = Array.from({ length: CUSTOMER_COUNT }, (_, i) => ({
@@ -122,7 +128,7 @@ try {
   await client.query("BEGIN");
   await client.query("SELECT set_config('app.tenant_id', $1, true)", [orgId]);
   await insertBatched(client, "categories", ["org_id", "category_id", "name"], categories.map((c) => [orgId, c.id, c.name]));
-  await insertBatched(client, "products", ["org_id", "product_id", "category_id", "name", "list_price"], products.map((p) => [orgId, p.id, p.categoryId, p.name, p.listPrice.toFixed(2)]));
+  await insertBatched(client, "products", ["org_id", "product_id", "category_id", "name", "list_price", "description", "product_code"], products.map((p) => [orgId, p.id, p.categoryId, p.name, p.listPrice.toFixed(2), p.description, p.code]));
   await insertBatched(client, "customers", ["org_id", "customer_id", "full_name", "email", "city"], customers.map((c) => [orgId, c.id, c.fullName, c.email, c.city]));
   await insertBatched(client, "orders", ["org_id", "order_id", "customer_id", "order_date"], orders);
   await insertBatched(client, "order_items", ["org_id", "order_id", "line_number", "product_id", "quantity", "unit_price"], orderItems);

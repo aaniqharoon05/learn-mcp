@@ -5,6 +5,12 @@ import { forTenant, tenantQuery } from "./database.ts";
 import { embed } from "./embeddings.ts";
 import { adminDenial, type RequestActor } from "./tenant.ts";
 
+// Zod 4 collapses an anyOf of bare types into `type: ["string", "null"]`, which some MCP
+// clients reject when mapping tool schemas onto a single-`type` dialect. Describing the
+// null branch keeps separate anyOf branches with one `type` each, preserving the
+// null-vs-absent contract.
+const nullableString = z.union([z.string(), z.null().describe("No value")]);
+
 export const POLICY_SIMILARITY_THRESHOLD = 0.5;
 export const policySearchSql = `SELECT d.title AS document, p.line, p.content,
       1 - (p.embedding <=> $2::vector) AS similarity
@@ -36,7 +42,7 @@ const policySearchOutput = z.object({
   message: z.string().optional(),
 });
 const productSearchOutput = z.object({
-  products: z.array(z.object({ productId: z.string(), productCode: z.string().nullable(), name: z.string(), description: z.string(), similarity: z.number() })),
+  products: z.array(z.object({ productId: z.string(), productCode: nullableString, name: z.string(), description: z.string(), similarity: z.number() })),
 });
 const policyDocumentInput = z.object({
   documentId: z.string().trim().min(1).max(120).regex(/^[A-Za-z0-9._/-]+$/, "documentId may contain only letters, numbers, dots, underscores, slashes and hyphens."),
@@ -111,7 +117,7 @@ export const listOrdersInput = z.object({
   customerId: z.string().uuid().optional(), productId: z.string().uuid().optional(),
   limit: z.number().int().min(1).max(50).default(20), cursor: z.string().max(300).optional(),
 }).strict().refine((value) => !value.from || !value.to || value.from <= value.to, { message: "from must be on or before to" });
-const listOrdersOutput = z.object({ orders: z.array(z.object({ orderId: z.string(), orderDate: z.string(), customer: z.string(), total: z.string() })), nextCursor: z.string().nullable() });
+const listOrdersOutput = z.object({ orders: z.array(z.object({ orderId: z.string(), orderDate: z.string(), customer: z.string(), total: z.string() })), nextCursor: nullableString });
 export const createOrderInput = z.object({ customerId: z.string().uuid(), items: z.array(z.object({ productId: z.string().uuid(), quantity: z.number().int().min(1).max(10000) }).strict()).min(1).max(50) }).strict();
 export const businessToolInputSchemas = [questionInputSchema, salesSummaryInput, listOrdersInput, createOrderInput, compareInputSchema] as const;
 const createOrderOutput = z.object({ orderId: z.string(), itemCount: z.number().int(), total: z.string() });
