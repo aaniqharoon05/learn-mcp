@@ -1,0 +1,11 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [cloudflare()],
+  resolve: {
+    alias: {
+      "zod/v4": "zod",
+    },
+  },
+});
