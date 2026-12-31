@@ -1,3 +1,4 @@
+
 # Dependencies and build output
 node_modules/
 dist/
@@ -21,4 +22,10 @@ coverage/
 
 # Hyperdrive request with a database password (docs/cloudflare-cli-with-your-agent.md)
 hyperdrive.json
-.codex
+
+# Codex local files
+.codex/
+
+# Python caches from the bootcamp skills
+__pycache__/
+*.pyc
