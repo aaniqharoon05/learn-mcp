@@ -1,8 +1,10 @@
 # Lesson progress
 
-- Step: 12 (Background Work with Queues) — opened 2026-12-31
-- Finished last time: Step 11 done (Durable Objects: per-user drafts, rate limits, tagged step-11-done)
-- Last finished piece in Step 12: live mid-import member-removal test passed — import `08b3f538-7a89-4abf-abea-1292ebaa3e96` refused with reason "The user who started this import is no longer a company admin.", 0 rows and 0 `AUTH-%` orders; screenshot `mid-impot-removal.png` saved and result written into `NOTES.md`
-- Also done: instructions 2–7, bulk-query consumer optimization (`98732ab8`), clean slate (all test imports/rows/orders removed, seeded catalog intact), server-level RLS + cross-tenant evidence in `NOTES.md`, `claude.png` and `chatgpt.png`
-- Next task: learner fills `Hours` in `NOTES.md`, reviews and commits `step-12-queues/` in GitHub Desktop, tags `step-12-done`, pushes, and updates the submission form
-- Next question: shall I check your 15 practice answers against the practice key now?
+- Step: 13 (Durable Jobs with Cloudflare Workflows) — opened 2027-01-01
+- Finished last time: Step 12 done (background bulk imports with Queues, DLQ, live mid-import member-removal test, tagged step-12-done)
+- Finished last time in Step 13: instructions 1 to 3 — copied step 12 as `learn-mcp-step-13`, explained Workflows and planned `generate_sales_report`, wrote `GenerateSalesReportWorkflow` with deterministic paged reads, sleep, summary aggregation and `reports` table (migration 010), declared with `exports.workflow` and `bindings.workflow`, added RLS + helper tests; typecheck, build and all 70 tests pass; applied migration 010 to shared and enterprise Neon databases and passed `db:check-rls` (10 tables)
+- Finished last time in Step 13: instruction 4 — added `start_sales_report` and `get_report_status` in `src/report-tools.ts`, registered in `src/index.ts`, tenant envelope params, company/owner scoping, correct annotations, and `test/report-tools.test.ts`; typecheck, build and RLS check pass
+- Finished last time in Step 13: instruction 5 — added `await-approval` (`step.waitForEvent`, 24h timeout), `expire-report`, `verify-authority-and-publish` with live D1 role/membership re-checks, and the admin-only `approve_report` tool; extended `report-tools` and `sales-report` tests; typecheck and build pass
+- Finished last time in Step 13: rate-limit timing flake fixed in `src/user-state.ts` and `test/rate-limit.test.ts` (clock injection); 81/81 tests pass with `--maxWorkers=1` and `--maxWorkers=4`; deployed `learn-mcp-step-13` to the `second-account` (`aibusiness291`) Cloudflare profile at https://learn-mcp-step-13.aibusiness291.workers.dev/mcp
+- Next task: try `start_sales_report`, `get_report_status`, `approve_report` in Claude and ChatGPT, watch runs with `npx cf workflows instances list --workflow-name learn-mcp-step-13-generate-sales-report --profile second-account` and `instances get <id>`, and test a failed step retry
+- Next question: what does the Workflow instance do while it waits for the approval event, and why must the approver's admin role be re-checked in D1 right before publishing?
