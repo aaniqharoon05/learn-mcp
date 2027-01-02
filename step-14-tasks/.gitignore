@@ -1,0 +1,9 @@
+# Generated self-contained widget HTML bundles
+widget-dist/
+
+# Hyperdrive requests with a database password
+hyperdrive.json
+hyperdrive-*.json
+
+# Deploy secrets file
+secrets.json

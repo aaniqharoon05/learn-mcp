@@ -1,0 +1,6 @@
+BETTER_AUTH_SECRET=replace-with-at-least-32-random-characters
+DATABASE_URL=postgresql://neondb_owner:replace-me@ep-shy-silence-br5z1f7d-pooler.c-6.ap-southeast-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:replace-me@ep-sparkling-cake-brpzuh3l-pooler.c-6.ap-southeast-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require
+RLS_TEST_DATABASE_URL=postgresql://stockroom_connector:replace-me@ep-shy-silence-br5z1f7d-pooler.c-6.ap-southeast-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_SHARED=postgresql://stockroom_connector:replace-me@ep-shy-silence-br5z1f7d-pooler.c-6.ap-southeast-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE_ENTERPRISE=postgresql://stockroom_connector:replace-me@ep-sparkling-cake-brpzuh3l-pooler.c-6.ap-southeast-1.aws.neon.tech/neondb?channel_binding=require&sslmode=require
